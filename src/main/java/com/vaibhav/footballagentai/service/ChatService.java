@@ -1,16 +1,16 @@
 package com.vaibhav.footballagentai.service;
 
-import com.vaibhav.footballagentai.dto.ChatRequest;
-import com.vaibhav.footballagentai.dto.ChatResponse;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class ChatService {
 
-    public ChatResponse ask(ChatRequest request) {
+    private final GeminiService geminiService;
 
-        return new ChatResponse(
-                "Received: " + request.getQuestion()
-        );
+    public String ask(String question) {
+
+        return geminiService.askGemini(question);
     }
 }

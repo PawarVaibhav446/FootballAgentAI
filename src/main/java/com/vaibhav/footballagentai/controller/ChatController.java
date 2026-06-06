@@ -4,10 +4,7 @@ import com.vaibhav.footballagentai.dto.ChatRequest;
 import com.vaibhav.footballagentai.dto.ChatResponse;
 import com.vaibhav.footballagentai.service.ChatService;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/chat")
@@ -20,6 +17,8 @@ public class ChatController {
     public ChatResponse ask(
             @RequestBody ChatRequest request) {
 
-        return chatService.ask(request);
+        return new ChatResponse(
+                chatService.ask(request.getQuestion())
+        );
     }
 }
